@@ -1,0 +1,6 @@
+[
+  {"id":"about","name":"关于我","en":"About","intro":"自我介绍与个人经历","empty":"自我介绍还在准备中。"},
+  {"id":"notes","name":"专业知识","en":"Notes","intro":"学习笔记与知识整理","empty":"还没有发布学习笔记。"},
+  {"id":"lab","name":"软硬件","en":"Projects","intro":"硬件制作、软件开发与项目记录","empty":"还没有发布文章或项目。"},
+  {"id":"misc","name":"杂货铺","en":"Miscellany","intro":"零碎的想法与有趣的小玩意","empty":"杂货铺还在备货中。"}
+]

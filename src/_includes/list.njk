@@ -1,0 +1,9 @@
+<ul class="entries">
+{% for post in entries %}
+  <li><a href="{{post.url}}">
+    <time datetime="{{post.date | ymd}}">{{post.date | ymd}}</time>
+    <div><h3>{{post.data.title | escape}}</h3>{% if post.data.summary %}<p>{{post.data.summary | escape}}</p>{% endif %}</div>
+    {{icon("right")}}
+  </a></li>
+{% endfor %}
+</ul>

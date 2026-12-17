@@ -1,0 +1,32 @@
+{% from "icons.njk" import icon %}
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if title %}{{ title | escape }} · {% elif space %}{{ space.name }} · {% endif %}ixmr447.io{% if page.url == '/' %} · 个人博客{% endif %}</title>
+  <meta name="description" content="{{ (summary or space.intro or 'ixmr447 的个人博客，记录学习笔记、软硬件项目和日常趣事。') | escape }}">
+  <link rel="icon" href="/assets/orbit.svg">
+  <link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <a class="brand" href="/" aria-label="ixmr447.io 首页"><img width="34" height="34" src="/assets/orbit.svg" alt="">ixmr447.io</a>
+    <nav id="nav" aria-label="主导航">
+      <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
+      {% for item in spaces %}<a href="/{{ item.id }}/" {% if (space and item.id == space.id) or section == item.id %}aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
+    </nav>
+    <div class="tools">
+      <button class="round switch" aria-label="切换到深色模式" hidden>{{icon("moon")}}{{icon("sun")}}</button>
+      <a class="pill solid github" href="https://github.com/IXMR447" rel="noopener" target="_blank">GitHub {{icon("external")}}</a>
+      <button class="round menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单" hidden>{{icon("menu")}}{{icon("close")}}</button>
+    </div>
+  </header>
+  <main id="main">{{ content | safe }}</main>
+  <footer><span>© 2026 ixmr447.io</span><a href="#top">回到顶部 {{icon("down")}}</a></footer>
+</body>
+</html>

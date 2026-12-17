@@ -1,0 +1,22 @@
+---
+layout: base.njk
+pagination:
+  data: spaces
+  size: 1
+  alias: space
+permalink: "/{{ space.id }}/"
+---
+{% from "icons.njk" import icon %}
+<section class="wrap section">
+  <div class="banner {{ space.id }}">
+    <div><small>{{ space.en }}</small><h1>{{space.name}}</h1><p>{{space.intro}}</p></div>
+    <img width="180" height="160" alt="" src="/assets/{{space.id}}.svg">
+  </div>
+  {% if space.id == 'about' and collections.profile.length and (collections.profile[0].templateContent | trim) %}
+    <article class="prose">{{ collections.profile[0].templateContent | safe }}</article>
+  {% elif collections[space.id] and collections[space.id].length %}
+    {% set entries = collections[space.id] | reverse %}{% include "list.njk" %}
+  {% else %}
+    <div class="empty"><p>{{ space.empty }}</p><a href="/#spaces">看看其他空间 {{icon("right")}}</a></div>
+  {% endif %}
+</section>

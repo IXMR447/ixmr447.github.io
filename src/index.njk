@@ -1,0 +1,33 @@
+---
+layout: base.njk
+---
+{% from "icons.njk" import icon %}
+<section class="hero">
+  <canvas id="tide" aria-hidden="true"></canvas>
+  <div class="intro">
+    <img class="bot" src="/assets/about.svg" alt="" width="154" height="132">
+    <h1 aria-label="ixmr447.io">ixmr<b>4</b>47<span>.</span>io</h1>
+    <p>写点笔记，做点项目，偶尔瞎折腾。</p>
+    <div class="actions">
+      <a class="pill solid" href="#spaces">探索空间 {{icon("down")}}</a>
+      <a class="pill soft" href="/about/">{{icon("user")}} 关于我</a>
+    </div>
+  </div>
+  <button class="round motion" hidden aria-label="暂停动画">{{icon("pause")}}{{icon("play")}}</button>
+</section>
+<section id="spaces" class="wrap">
+  <h2>探索空间</h2>
+  <div class="grid">
+  {% for item in spaces %}
+    <a class="space {{ item.id }}" href="/{{ item.id }}/">
+      <img width="180" height="160" alt="" src="/assets/{{ item.id }}.svg">
+      <h3>{{item.name}} {{icon("right")}}</h3>
+      <p>{{item.intro}}</p>
+    </a>
+  {% endfor %}
+  </div>
+  {% if collections.posts.length %}<h2>最近更新</h2>
+    {% set entries = collections.posts | latest %}{% include "list.njk" %}
+  {% endif %}
+</section>
+<script src="/assets/tide.js" defer></script>

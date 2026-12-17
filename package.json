@@ -1,0 +1,14 @@
+{
+  "name": "ixmr447-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource-variable/dm-sans": "^5.3.1"
+  }
+}

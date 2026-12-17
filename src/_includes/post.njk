@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+<article class="wrap post">
+  {% for item in spaces %}{% if section == item.id %}<a class="back" href="/{{section}}/">← {{ item.name }}</a>{% endif %}{% endfor %}
+  <h1>{{title | escape}}</h1>
+  <time datetime="{{page.date | ymd}}">{{page.date | ymd}}</time>
+  <div class="prose">{{ content | safe }}</div>
+</article>

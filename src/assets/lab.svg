@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150">
+<defs>
+<linearGradient id="front" x1=".1" x2=".8" y2="1"><stop stop-color="#bcfff0"/><stop offset=".47" stop-color="#46dccc"/><stop offset="1" stop-color="#069897"/></linearGradient>
+<linearGradient id="shine" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bcfff0"/></linearGradient>
+<path id="star" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+<filter id="blur" x="-40%" width="180%" y="-150%" height="400%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<ellipse cx="90" cy="138" rx="42" ry="4" opacity=".24" filter="url(#blur)" fill="#069897"/>
+<g transform="translate(90 76) rotate(-15) scale(1 .84)">
+<g id="pins" stroke="#52a9ac" stroke-width="7" stroke-linecap="round"><path d="M-34-65v19m17-19v19M0-65v19m17-19v19m17-19v19"/></g>
+<use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/>
+<rect x="-50" y="-45" width="106" height="104" rx="16" fill="#147e83"/>
+<rect x="-53" y="-53" width="106" height="106" rx="16" fill="url(#front)" stroke="#cafffa" stroke-width="2"/>
+<rect x="-37" y="-37" width="74" height="74" rx="10" fill="#194b58" stroke="url(#shine)" stroke-width="3"/>
+<path d="m-14-10-10 10 10 10m28-20L24 0 14 10M5-17-5 17" fill="none" stroke="#91ffe4" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="-43" cy="-43" r="3" fill="white"/></g>
+<use href="#star" x="161" y="44" fill="#45cabc"/><use href="#star" transform="translate(20 99) scale(.75)" fill="#47dfc7"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "layout": "post.njk",
+  "section": "lab",
+  "tags": [
+    "posts",
+    "lab"
+  ]
+}

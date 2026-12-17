@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 150">
+<defs>
+  <radialGradient id="porcelain" cx=".35" cy=".17" r=".86">
+    <stop stop-color="white"/><stop offset=".46" stop-color="#f5faff"/><stop offset=".71" stop-color="#e1ebff"/><stop offset=".88" stop-color="#b8cbf9"/><stop offset=".96" stop-color="#93acf0"/><stop offset="1" stop-color="#cbdcff"/>
+  </radialGradient>
+  <radialGradient id="blue" cx=".25" cy=".15" r=".85"><stop stop-color="#94edff"/><stop offset=".38" stop-color="#4b9bff"/><stop offset=".74" stop-color="#3464fc"/><stop offset="1" stop-color="#3042da"/></radialGradient>
+  <linearGradient id="rim" x2=".15" y2="1"><stop stop-color="#aabce2"/><stop offset=".6" stop-color="#deeaff"/><stop offset="1" stop-color="white"/></linearGradient>
+  <radialGradient id="visor" cx=".58" cy="1" r="1.03"><stop stop-color="#243275"/><stop offset=".65" stop-color="#080f28"/><stop offset=".89" stop-color="#212f53"/><stop offset="1" stop-color="#435582"/></radialGradient>
+  <linearGradient id="eye" x2="0" y2="1"><stop stop-color="#d7ffff"/><stop offset="1" stop-color="#49cfff"/></linearGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+  <path id="spark" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/>
+  <g id="lights"><rect x="74" y="61" width="8" height="17" rx="4"/><rect x="107" y="61" width="8" height="17" rx="4"/></g>
+</defs>
+<use href="#spark" transform="translate(24 48) scale(.9)" fill="#5588ff"/>
+<use href="#spark" transform="translate(153 31) scale(1.13)" fill="url(#blue)"/>
+<use href="#spark" transform="translate(161 98) scale(.68)" fill="#9b83ff"/>
+<circle cx="139" cy="17" r="2.6" fill="#9ecaff"/>
+<g transform="rotate(-9 88 75)">
+  <path d="M85 39V18" stroke="#6886cb" stroke-width="4"/>
+  <circle cx="85" cy="15" r="8" fill="url(#blue)"/>
+  <ellipse cx="83" cy="12" rx="3" ry="2" fill="#fff" opacity=".8"/>
+  <ellipse cx="138" cy="68" rx="10" ry="17" fill="url(#blue)"/>
+  <g transform="rotate(20 86 114)">
+    <path d="M62 101C53 111 53 137 77 140S113 118 103 100Z" fill="url(#porcelain)" stroke="#b6cafa"/>
+    <path d="M66 105Q86 117 103 104" fill="none" stroke="#718fdb" stroke-width="6"/>
+    <rect x="82" y="118" width="14" height="6" rx="3" fill="url(#blue)"/>
+    <ellipse cx="46" cy="118" rx="10" ry="16" transform="rotate(32 46 118)" fill="url(#porcelain)" stroke="#b6cafa"/>
+    <ellipse cx="123" cy="102" rx="10" ry="17" transform="rotate(36 123 102)" fill="url(#porcelain)" stroke="#b6cafa"/>
+  </g>
+  <path d="M37 66Q40 29 84 29Q135 26 139 66C143 97 125 109 89 109Q32 110 37 66" fill="url(#porcelain)" stroke="#c4d7f9"/>
+  <ellipse cx="40" cy="69" rx="11" ry="18" fill="url(#rim)"/>
+  <ellipse cx="38" cy="69" rx="9" ry="15" fill="url(#blue)"/>
+  <path d="M51 69C52 49 68 43 95 43S135 50 135 72C135 91 120 98 94 98S49 92 51 69Z" fill="url(#visor)" stroke="url(#rim)" stroke-width="4"/>
+  <path d="M62 59Q68 49 89 50" stroke="#fff" opacity=".38" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+  <use href="#lights" filter="url(#glow)" fill="#00bfff"/>
+  <use href="#lights" fill="url(#eye)"/>
+  <path d="M90 79q4.5 5 9 0" fill="none" stroke="#9afaff" stroke-linecap="round" stroke-width="2.5"/>
+</g></svg>
