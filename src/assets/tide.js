@@ -7,6 +7,73 @@ let paused = reduce.matches;
 let visible = true;
 let width, height, flecks, frame, previous = 0, seconds = 0;
 let pointerX = 0, pointerY = 0, driftX = 0, driftY = 0;
+const hero = canvas.parentElement;
+const cursor = { x: 0, y: 0, active: false, strength: 0 };
+const ripples = [];
+
+function track(event) {
+  const bounds = canvas.getBoundingClientRect();
+  cursor.x = event.clientX - bounds.left;
+  cursor.y = event.clientY - bounds.top;
+  pointerX = cursor.x / width - .5;
+  pointerY = cursor.y / height - .5;
+  cursor.active = true;
+}
+
+function release() {
+  cursor.active = false;
+  pointerX = pointerY = 0;
+}
+
+hero.addEventListener('pointermove', track);
+hero.addEventListener('pointerleave', release);
+hero.addEventListener('pointercancel', release);
+hero.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') release(); });
+hero.addEventListener('pointerdown', event => {
+  if (paused || event.button !== 0 || event.target.closest('button,a')) return;
+  track(event);
+  ripples.push({x: cursor.x, y: cursor.y, start: seconds});
+  if (ripples.length > 3) ripples.shift();
+});
+
+// Push the field out from the pointer and let a click propagate through it.
+function displacement(x, y) {
+  let dx = x - cursor.x;
+  let dy = y - cursor.y;
+  const reach = Math.min(205, width * .32);
+  const falloff = Math.max(0, 1 - (dx*dx + dy*dy) / (reach*reach));
+  const force = cursor.strength * falloff * falloff;
+  let offsetX = force * (dx * .76 - dy * .36);
+  let offsetY = force * (dy * .76 + dx * .36);
+  for (const ripple of ripples) {
+    dx = x - ripple.x;
+    dy = y - ripple.y;
+    const distance = Math.sqrt(dx*dx + dy*dy) || 1;
+    const phase = (distance - ripple.radius) / 52;
+    if (Math.abs(phase) > 2.5) continue;
+    const push = 45 * Math.cos(phase * 2.5) * Math.exp(-phase * phase) * ripple.energy / distance;
+    offsetX += dx * push;
+    offsetY += dy * push;
+  }
+  return [x + offsetX, y + offsetY];
+}
+
+function drawRings() {
+  for (const ripple of ripples) {
+    ctx.strokeStyle = '#5487ff';
+    ctx.globalAlpha = .68 * ripple.energy;
+    ctx.lineWidth = 1 + ripple.energy;
+    ctx.beginPath();
+    ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.strokeStyle = '#9260ff';
+    ctx.setLineDash([1, 9]);
+    ctx.beginPath();
+    ctx.arc(ripple.x, ripple.y, ripple.radius * .82, 0, Math.PI*2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+}
 
 function resize() {
   width = canvas.clientWidth;
@@ -31,6 +98,12 @@ function resize() {
 
 function draw() {
   const t = seconds * .47;
+  while (ripples.length && seconds - ripples[0].start > 1.65) ripples.shift();
+  for (const ripple of ripples) {
+    const age = (seconds - ripple.start) / 1.65;
+    ripple.radius = Math.min(690,width) * (1 - (1-age)**1.65);
+    ripple.energy = (1-age)**2;
+  }
   const small = width < 780;
   const rows = small ? 33 : 48;
   const step = Math.max(small ? 6.2 : 7.5, width / 245);
@@ -61,20 +134,23 @@ function draw() {
         + .045*Math.sin(8*u - 4*z - t*.7)
         + layer*(.078+(small ? .015 : .085)*edge) + .028*Math.sin(21*u+z*5+t*.55)
         + .018*driftY*layer;
-      ctx.moveTo(x+radius,y*height);
-      ctx.arc(x,y*height,radius,0,Math.PI*2);
+      const [px, py] = displacement(x, y*height);
+      ctx.moveTo(px+radius,py);
+      ctx.arc(px,py,radius,0,Math.PI*2);
     }
     ctx.fill();
   }
   ctx.lineCap = 'round';
   for (const f of flecks) {
     const edge = Math.abs(f.u-.5)*2;
-    const distance = Math.hypot(edge, (f.v-.42)*1.72);
-    const opacity = Math.min(1, Math.max(0,(distance-(small ? .7 : .49))*3.6));
+    const distance = Math.hypot(edge, (f.v-.42)*1.92);
+    const opacity = Math.min(1, Math.max(0,(distance-(small ? .7 : .57))*3.6));
     if (opacity===0) continue;
     const angle = f.angle + .6*Math.sin(t+f.phase);
-    const x = f.u*width + 18*Math.sin(t*.7 + f.phase) + driftX*f.size*8;
-    const y = f.v*height + 16*Math.cos(t*.85 + f.angle) + driftY*f.size*8;
+    const [x,y] = displacement(
+      f.u*width + 18*Math.sin(t*.7 + f.phase) + driftX*f.size*24,
+      f.v*height + 16*Math.cos(t*.85 + f.angle) + driftY*f.size*24
+    );
     ctx.strokeStyle = f.hue;
     ctx.globalAlpha = opacity*(.42 + .26*Math.cos(f.angle+t) + f.size*.08);
     ctx.lineWidth = f.size*(small ? .76 : 1);
@@ -83,6 +159,7 @@ function draw() {
     ctx.lineTo(x+f.size*1.55*Math.cos(angle), y+f.size*1.55*Math.sin(angle));
     ctx.stroke();
   }
+  drawRings();
 }
 
 function tick(now) {
@@ -91,6 +168,7 @@ function tick(now) {
     previous = now;
     driftX += (pointerX-driftX)*.07;
     driftY += (pointerY-driftY)*.07;
+    cursor.strength += ((cursor.active ? 1 : 0) - cursor.strength) * .25;
     draw();
   }
   frame = requestAnimationFrame(tick);
@@ -105,10 +183,6 @@ function sync() {
 control.hidden = false;
 control.onclick = () => { paused = !paused; sync(); };
 reduce.onchange = () => { paused = reduce.matches; sync(); };
-canvas.parentElement.onpointermove = event => {
-  pointerX = event.clientX/width - .5;
-  pointerY = event.clientY/height - .5;
-};
 document.addEventListener('visibilitychange',sync);
 new ResizeObserver(resize).observe(canvas);
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(canvas);

@@ -1,6 +1,26 @@
 [
-  {"id":"about","name":"关于我","en":"About","intro":"自我介绍与个人经历","empty":"自我介绍还在准备中。"},
-  {"id":"notes","name":"专业知识","en":"Notes","intro":"学习笔记与知识整理","empty":"还没有发布学习笔记。"},
-  {"id":"lab","name":"软硬件","en":"Projects","intro":"硬件制作、软件开发与项目记录","empty":"还没有发布文章或项目。"},
-  {"id":"misc","name":"杂货铺","en":"Miscellany","intro":"零碎的想法与有趣的小玩意","empty":"杂货铺还在备货中。"}
+  {
+    "id": "about", "name": "关于我", "en": "About", "cover": "About Me",
+    "intro": "自我介绍与个人经历",
+    "description": "你好，我是 ixmr447。这里聊聊我的经历、感兴趣的事，还有我为什么喜欢瞎折腾。",
+    "action": "认识我", "empty": "自我介绍还在准备中。"
+  },
+  {
+    "id": "notes", "name": "专业知识", "en": "Notes",
+    "intro": "学习笔记与知识整理",
+    "description": "把学习时碰到的问题记下来，从一个概念到一道例题，试着用自己的话讲清楚。",
+    "action": "阅读笔记", "empty": "还没有发布学习笔记。"
+  },
+  {
+    "id": "lab", "name": "软硬件", "en": "Projects",
+    "intro": "硬件制作、软件开发与项目记录",
+    "description": "从电路到代码，记录一个想法变成作品的过程，也聊聊调试时踩过的坑。",
+    "action": "浏览项目", "empty": "还没有发布文章或项目。"
+  },
+  {
+    "id": "misc", "name": "杂货铺", "en": "Miscellany",
+    "intro": "零碎的想法与有趣的小玩意",
+    "description": "偶然遇到的小玩意、突然冒出来的想法，还有那些不太好归类的日常片段，都收在这里。",
+    "action": "随便逛逛", "empty": "杂货铺还在备货中。"
+  }
 ]

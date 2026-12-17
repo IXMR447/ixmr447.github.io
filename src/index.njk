@@ -5,8 +5,7 @@ layout: base.njk
 <section class="hero">
   <canvas id="tide" aria-hidden="true"></canvas>
   <div class="intro">
-    <img class="bot" src="/assets/about.svg" alt="" width="154" height="132">
-    <h1 aria-label="ixmr447.io">ixmr<b>4</b>47<span>.</span>io</h1>
+    <h1><span lang="en">INFINITY</span><span class="colon">：</span><span class="subtitle">探索未知之域</span></h1>
     <p>写点笔记，做点项目，偶尔瞎折腾。</p>
     <div class="actions">
       <a class="pill solid" href="#spaces">探索空间 {{icon("down")}}</a>
@@ -15,19 +14,26 @@ layout: base.njk
   </div>
   <button class="round motion" hidden aria-label="暂停动画">{{icon("pause")}}{{icon("play")}}</button>
 </section>
-<section id="spaces" class="wrap">
-  <h2>探索空间</h2>
-  <div class="grid">
+<section id="spaces" aria-label="探索空间">
   {% for item in spaces %}
-    <a class="space {{ item.id }}" href="/{{ item.id }}/">
-      <img width="180" height="160" alt="" src="/assets/{{ item.id }}.svg">
-      <h3>{{item.name}} {{icon("right")}}</h3>
-      <p>{{item.intro}}</p>
+    <a class="space {{ item.id }}" href="/{{ item.id }}/" aria-labelledby="{{ item.id }}-title">
+      <div class="story">
+        <h2 id="{{ item.id }}-title">{{item.name}}</h2>
+        <p>{{item.description}}</p>
+        <span class="pill solid">{{item.action}} {{icon("right")}}</span>
+      </div>
+      <div class="art" aria-hidden="true">
+        <div class="pattern"></div>
+        <span lang="en">{{ item.cover or item.en }}</span>
+      </div>
     </a>
   {% endfor %}
-  </div>
-  {% if collections.posts.length %}<h2>最近更新</h2>
-    {% set entries = collections.posts | latest %}{% include "list.njk" %}
-  {% endif %}
 </section>
+{% if collections.posts.length %}
+<section class="wrap latest">
+  <h2>最近更新</h2>
+  {% set entries = collections.posts | latest %}{% include "list.njk" %}
+</section>
+{% endif %}
 <script src="/assets/tide.js" defer></script>
+<script src="/assets/spaces.js" defer></script>
