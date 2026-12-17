@@ -45,14 +45,14 @@ header, nav, .brand, .tools, .actions, footer, footer a, .empty a {
 header {
   position: sticky; top: 0; z-index: 10;
   padding: 0 var(--edge); min-height: var(--header);
-  justify-content: space-between;
+  column-gap: clamp(14px, 1.8vw, 28px);
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(18px);
 }
 .brand { font-size: 24px; letter-spacing: -.025em; font-weight: 680; gap: 8px }
 .brand img { width: 36px; height: auto }
-nav { gap: clamp(3px, .5vw, 14px); position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
+nav { gap: clamp(3px, .5vw, 14px); white-space: nowrap }
 nav a {
   font-size: 15px; color: var(--secondary); font-weight: 500; position: relative;
   padding: 8px clamp(10px, 1.18vw, 20px); border-radius: 999px;
@@ -70,7 +70,7 @@ nav a:is(:hover,:focus-visible,:active) {
 nav a:focus-visible { outline: none; background-color: var(--ink); color: var(--bg) }
 nav a:is(:hover,:focus-visible)::after { opacity: 0 }
 footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
-.tools { gap: 17px }
+.tools { margin-inline-start: auto; gap: 17px }
 .pill, .round {
   display: inline-flex; align-items: center; justify-content: center; border-radius: 100px;
   transition: transform .25s, background-color .25s;
@@ -111,7 +111,7 @@ footer svg { transform: rotate(180deg); width: 16px }
   .github { min-height: 34px; font-size: 14px; padding-inline: 14px; gap: 6px }
   .tools { gap: 5px }
   nav {
-    left: 0; top: 100%; width: 100%; transform: none; background: var(--bg);
+    position: absolute; left: 0; top: 100%; width: 100%; background: var(--bg);
     border-block: 1px solid var(--line); display: none; padding: 14px var(--edge); gap: 3px;
     box-shadow: 0 16px 24px #10152908;
   }
