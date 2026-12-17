@@ -9,8 +9,9 @@
   <link rel="icon" href="{{ 'orbit.svg' | asset }}">
   <link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="{{ 'style.css' | asset }}">
+  <link rel="stylesheet" href="{{ ('home.css' if page.url == '/' else 'content.css') | asset }}">
   <script src="{{ 'site.js' | asset }}" defer></script>
+  {% if page.url == '/' %}<script src="{{ 'home.js' | asset }}" defer></script>{% endif %}
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>

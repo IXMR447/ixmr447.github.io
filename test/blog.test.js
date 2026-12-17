@@ -20,6 +20,16 @@ test("the homepage links to all four sections", () => {
     assert.ok(html(name+"/index.html").includes('href="/'+name+'/" aria-current="page"'));
   }
 });
+test("animation assets are only loaded on the homepage", () => {
+  const home = html("index.html");
+  assert.match(home, /href="\/assets\/home\.css\?v=/);
+  assert.match(home, /src="\/assets\/home\.js\?v=/);
+  for (const file of ["about/index.html","notes/index.html","lab/index.html","misc/index.html","404.html"]) {
+    const page = html(file);
+    assert.doesNotMatch(page, /\/assets\/home\.(js|css)/);
+    assert.match(page, /href="\/assets\/content\.css\?v=/);
+  }
+});
 test("pages have a heading and all absolute internal links resolve", () => {
   for (const file of readdirSync("_site", {recursive:true}).filter(file => file.endsWith(".html"))) {
     const page = html(file);

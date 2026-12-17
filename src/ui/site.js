@@ -15,6 +15,7 @@ const menu = document.querySelector('.menu');
 const nav = document.querySelector('nav');
 menu.hidden = false;
 function toggle(open) {
+  if (nav.classList.contains('open') === open) return;
   menu.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
 }
