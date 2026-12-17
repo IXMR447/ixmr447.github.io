@@ -6,16 +6,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% if title %}{{ title | escape }} · {% elif space %}{{ space.name }} · {% endif %}ixmr447.io{% if page.url == '/' %} · 个人博客{% endif %}</title>
   <meta name="description" content="{{ (summary or space.intro or 'ixmr447 的个人博客，记录学习笔记、软硬件项目和日常趣事。') | escape }}">
-  <link rel="icon" href="/assets/orbit.svg">
+  <link rel="icon" href="{{ 'orbit.svg' | asset }}">
   <link rel="preload" as="font" href="/assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/site.js" defer></script>
+  <link rel="stylesheet" href="{{ 'style.css' | asset }}">
+  <script src="{{ 'site.js' | asset }}" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header>
-    <a class="brand" href="/" aria-label="ixmr447.io 首页"><img width="34" height="34" src="/assets/orbit.svg" alt="">ixmr447.io</a>
+    <a class="brand" href="/" aria-label="ixmr447.io 首页"><img width="34" height="34" src="{{ 'orbit.svg' | asset }}" alt="">ixmr447.io</a>
     <nav id="nav" aria-label="主导航">
       <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
       {% for item in spaces %}<a href="/{{ item.id }}/" {% if (space and item.id == space.id) or section == item.id %}aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}
