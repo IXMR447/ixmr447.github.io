@@ -15,7 +15,7 @@
 <body>
   <a class="skip" href="#main">跳到正文</a>
   <header>
-    <a class="brand" href="/" aria-label="ixmr447.io 首页"><img width="34" height="34" src="{{ 'orbit.svg' | asset }}" alt="">ixmr447.io</a>
+    <a class="brand" href="/" aria-label="IXMR 首页"><img width="34" height="34" src="{{ 'orbit.svg' | asset }}" alt="">IXMR</a>
     <nav id="nav" aria-label="主导航">
       <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>首页</a>
       {% for item in spaces %}<a href="/{{ item.id }}/" {% if (space and item.id == space.id) or section == item.id %}aria-current="page"{% endif %}>{{ item.name }}</a>{% endfor %}

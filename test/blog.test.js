@@ -6,8 +6,9 @@ import { join } from "node:path";
 const html = file => readFileSync(join("_site", file),"utf8");
 test("homepage title and scrolling sections render in reading order", () => {
   const home = html("index.html");
-  const title = home.match(/<h1>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
-  assert.equal(title, "INFINITY：探索未知之域");
+  const title = home.match(/<h1 lang="en">(.*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
+  assert.equal(title, "INFINITY: Explore the Unknown");
+  assert.match(home, /aria-label="IXMR 首页"[^>]*><img [^>]*>IXMR<\/a>/);
   const covers = [...home.matchAll(/<a class="space [^"]+" href="([^"]+)"/g)];
   assert.deepEqual(covers.map(match => match[1]), ["/about/", "/notes/", "/lab/", "/misc/"]);
   assert.equal(home.match(/class="art"/g).length, 4);

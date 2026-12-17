@@ -50,13 +50,13 @@ header {
   background: color-mix(in srgb, var(--bg) 90%, transparent);
   backdrop-filter: blur(18px);
 }
-.brand { font-size: 24px; letter-spacing: -.047em; font-weight: 680; gap: 8px }
+.brand { font-size: 24px; letter-spacing: -.025em; font-weight: 680; gap: 8px }
 .brand img { width: 36px; height: auto }
 nav { gap: clamp(3px, .5vw, 14px); position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap }
 nav a {
   font-size: 15px; color: var(--secondary); font-weight: 500; position: relative;
   padding: 8px clamp(10px, 1.18vw, 20px); border-radius: 999px;
-  transition: color .22s, background-color .22s, box-shadow .22s;
+  transition: color .22s, background-color .22s;
 }
 nav a[aria-current] { color: var(--ink); font-weight: 600 }
 nav a[aria-current]::after {
@@ -66,8 +66,8 @@ nav a[aria-current]::after {
 nav a:is(:hover,:focus-visible,:active) {
   color: color-mix(in srgb,var(--accent) 81%,var(--ink));
   background-color: color-mix(in srgb,var(--accent) 10%,var(--bg));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb,var(--accent) 19%,transparent);
 }
+nav a:focus-visible { outline: none; background-color: var(--ink); color: var(--bg) }
 nav a:is(:hover,:focus-visible)::after { opacity: 0 }
 footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
 .tools { gap: 17px }
@@ -96,7 +96,7 @@ footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
 #tide { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100% }
 .intro { text-align: center; padding-bottom: clamp(50px, 11svh, 130px) }
 .intro h1 {
-  font-size: min(7.55vw, 13svh, 152px);
+  font-size: min(6.15vw, 11svh, 126px);
   line-height: 1.17; font-weight: 575; letter-spacing: -.048em; white-space: nowrap;
 }
 .intro .colon {
@@ -108,7 +108,7 @@ footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
   width: .145em; height: .145em; border-radius: 50%; background: var(--accent);
   transform: translate(-50%,-.275em); box-shadow: 0 .36em var(--accent);
 }
-.intro .subtitle { font-size: .86em; font-weight: 500; letter-spacing: -.018em; vertical-align: .035em }
+.intro .subtitle { font-weight: 500; letter-spacing: -.055em }
 .intro p { color: var(--secondary); margin: 30px 0 0 1em; font-size: clamp(17px,1.55vw,23px); letter-spacing: .055em }
 .actions { justify-content: center; gap: 14px; margin-top: clamp(30px,5svh,50px) }
 .motion {
@@ -128,7 +128,7 @@ footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
   display: grid; grid-template-columns: 42% var(--tile); justify-content: space-between;
   align-items: center; border-radius: 24px;
 }
-.story { max-width: 28em; font-size: clamp(16px, 1.37vw, 26px); text-wrap: balance }
+.story { position: relative; max-width: 28em; font-size: clamp(16px, 1.37vw, 26px); text-wrap: balance }
 .story h2 { font-size: clamp(34px, 3.2vw, 70px); font-weight: 500; line-height: 1.25; letter-spacing: -.04em }
 .story p { max-width: 23em; line-height: 1.78; margin: 1.25em 0 2.6em }
 .story .pill { font-size: clamp(15px,1.05vw,22px); min-height: 3.1em; padding: 0 1.5em }
@@ -190,9 +190,17 @@ footer a:hover, .entries a:hover, .back:hover { color: var(--accent) }
   transform: rotate(-30deg); filter: blur(1.6cqw);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .space:not(:focus-visible) .story {
-    opacity: var(--reveal,1); transform: translateY(var(--shift,0));
+  .space:not(:focus-visible) .story > [data-visible="false"] {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity .26s ease, transform .36s ease;
   }
+  .space:not(:focus-visible) .story > [data-visible="true"] {
+    opacity: 1; transform: translateY(0);
+    transition: opacity .92s ease, transform 1.05s cubic-bezier(.2,.7,.23,1);
+    transition-delay: var(--delay,0s);
+  }
+  .story p { --delay: .13s }
+  .story .pill { --delay: .25s }
   .space:not(:focus-visible) .art { transform: scale(var(--scale,1)) }
 }
 @media (max-width: 680px) {
@@ -266,7 +274,7 @@ footer svg { transform: rotate(180deg); width: 16px }
   header:has(.menu[hidden]) nav a { padding-inline: 0; font-size: 14px }
   .intro h1 { font-size: min(15.8vw, 106px); line-height: 1.15 }
   .intro .colon { width: .5em; margin-right: -.18em }
-  .intro .subtitle { display: block; font-size: .8em; margin-top: .15em }
+  .intro .subtitle { display: block; font-size: min(8.6vw, 62px); margin-top: .25em }
   .intro p { font-size: clamp(14px, 3.8vw, 18px); margin-top: 25px; letter-spacing: .02em }
   .actions { gap: 10px; margin-top: 30px }
   .actions .pill { font-size: 15px; min-height: 48px; padding-inline: 21px; gap: 8px }
